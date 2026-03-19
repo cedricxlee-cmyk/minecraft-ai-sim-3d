@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOSAIC Science Labs</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161920;
+    --card: #1e2230;
+    --border: #2a2f42;
+    --accent1: #ff6b35;
+    --accent2: #4ecdc4;
+    --accent3: #ffe66d;
+    --text: #f0f2f7;
+    --muted: #7a8099;
+    --dialogue-bg: rgba(13,15,20,0.92);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─────────────────────────────── */
+  .header {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(13,15,20,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+
+  .logo span {
+    color: var(--accent1);
+  }
+
+  .badge {
+    background: var(--accent2);
+    color: #0d0f14;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  /* ─── HERO ────────────────────────────────── */
+  .hero {
+    padding: 60px 28px 40px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent1);
+  }
+
+  .hero p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+
+  /* ─── SCENE VIEWER ────────────────────────── */
+  .scene-container {
+    max-width: 480px;
+    margin: 0 auto 40px;
+    padding: 0 16px;
+  }
+
+  .scene-card {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--card);
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .scene-card:hover { border-color: var(--accent2); }
+
+  .scene-bg {
+    width: 100%;
+    height: 260px;
+    position: relative;
+    background: linear-gradient(180deg, #1a3a5c 0%, #2d5a3d 60%, #3a4a2a 100%);
+    overflow: hidden;
+  }
+
+  /* Sky clouds */
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50px;
+    filter: blur(8px);
+  }
+  .cloud1 { width:120px; height:40px; top:20px; left:30px; animation: drift 8s ease-in-out infinite; }
+  .cloud2 { width:80px; height:30px; top:35px; right:50px; animation: drift 10s ease-in-out infinite reverse; }
+
+  @keyframes drift {
+    0%,100% { transform: translateX(0); }
+    50% { transform: translateX(12px); }
+  }
+
+  /* Basketball court */
+  .court-floor {
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 90px;
+    background: linear-gradient(180deg, #4a3520 0%, #3a2910 100%);
+    border-top: 2px solid rgba(255,255,255,0.1);
+  }
+
+  .court-line {
+    position: absolute;
+    top: 15px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 80px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+  }
+
+  /* Hoop */
+  .hoop-post {
+    position: absolute;
+    right: 60px; top: 30px;
+    width: 6px; height: 130px;
+    background: #888;
+    border-radius: 3px;
+  }
+  .hoop-arm {
+    position: absolute;
+    right: 60px; top: 30px;
+    width: 40px; height: 4px;
+    background: #888;
+    transform-origin: right center;
+  }
+  .hoop-board {
+    position: absolute;
+    right: 98px; top: 20px;
+    width: 30px; height: 22px;
+    background: rgba(200,220,255,0.6);
+    border: 2px solid rgba(200,220,255,0.8);
+    border-radius: 2px;
+  }
+  .hoop-ring {
+    position: absolute;
+    right: 90px; top: 44px;
+    width: 20px; height: 8px;
+    border: 3px solid #ff8c42;
+    border-radius: 50%;
+  }
+
+  /* Character */
+  .character {
+    position: absolute;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 155px;
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%,100% { transform: translateX(-50%) scaleY(1); }
+    50% { transform: translateX(-50%) scaleY(1.01) translateY(-2px); }
+  }
+
+  /* SVG character drawn inline */
+
+  /* Dialogue bar */
+  .dialogue-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--dialogue-bg);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    backdrop-filter: blur(8px);
+  }
+
+  .dialogue-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent2);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .dialogue-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text);
+    min-height: 40px;
+  }
+
+  .dialogue-text .cursor {
+    display: inline-block;
+    width: 2px; height: 14px;
+    background: var(--accent2);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 0.8s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .tap-hint {
+    position: absolute;
+    bottom: 12px; right: 16px;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeHint 2s ease 2.5s forwards;
+  }
+
+  @keyframes fadeHint { to { opacity: 1; } }
+
+  /* ─── TOPIC CHIPS ─────────────────────────── */
+  .section {
+    max-width: 480px;
+    margin: 0 auto 36px;
+    padding: 0 16px;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--card);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .chip:hover, .chip.active {
+    border-color: var(--accent1);
+    color: var(--accent1);
+    background: rgba(255,107,53,0.08);
+  }
+
+  .chip.active { font-weight: 500; }
+
+  /* ─── CONCEPT CARDS ───────────────────────── */
+  .concept-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 4px 16px 16px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .concept-scroll::-webkit-scrollbar { display: none; }
+
+  .concept-card {
+    flex: 0 0 200px;
+    scroll-snap-align: start;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.18s, border-color 0.18s;
+  }
+
+  .concept-card:hover { transform: translateY(-3px); border-color: var(--accent2); }
+
+  .concept-img {
+    width: 100%;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .concept-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, var(--card));
+  }
+
+  .concept-body { padding: 12px 14px; }
+
+  .concept-tag {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent3);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .concept-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .concept-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* ─── FOOTER ─────────────────────────────── */
+  .footer {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .nsf-badge {
+    font-size: 0.68rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .nsf-badge strong {
+    display: block;
+    color: var(--text);
+    font-size: 0.8rem;
+    font-family: 'Syne', sans-serif;
+  }
+
+  /* ─── AR OVERLAY ──────────────────────────── */
+  .ar-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(78,205,196,0.12);
+    border: 1px solid rgba(78,205,196,0.3);
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .ar-dot {
+    width: 6px; height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.4; transform:scale(0.6); }
+  }
+
+  /* ─── MODAL ───────────────────────────────── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    border: 1px solid var(--border);
+    padding: 28px 24px 48px;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.32,0,0,1);
+  }
+
+  .modal-overlay.open .modal {
+    transform: translateY(0);
+  }
+
+  .modal-pill {
+    width: 40px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 auto 24px;
+  }
+
+  .modal h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .modal-tag {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent3);
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .modal-body {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .modal-cta {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--accent1);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .modal-cta:hover { opacity: 0.85; }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fade-in {
+    animation: fadeUp 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.2s; }
+  .fade-in:nth-child(3) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">M<span>O</span>SAIC</div>
+  <span class="badge">Science Labs</span>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <p class="hero-eyebrow">NSF-Supported · AI + AR</p>
+  <h1>Science that starts with <em>your</em> world</h1>
+  <p>Kids aren't disengaged from science. Sometimes science is disengaged from kids. MOSAIC flips that script.</p>
+  <div class="ar-pill">
+    <div class="ar-dot"></div>
+    AR Mode Available
+  </div>
+</section>
+
+<!-- Scene Viewer -->
+<div class="scene-container">
+  <div class="scene-card" id="sceneCard" onclick="advanceDialogue()">
+    <div class="scene-bg">
+      <div class="cloud cloud1"></div>
+      <div class="cloud cloud2"></div>
+      <div class="hoop-post"></div>
+      <div class="hoop-arm"></div>
+      <div class="hoop-board"></div>
+      <div class="hoop-ring"></div>
+      <div class="court-floor">
+        <div class="court-line"></div>
+      </div>
+      <!-- Character SVG -->
+      <svg class="character" viewBox="0 0 110 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body / hoodie -->
+        <rect x="28" y="72" width="54" height="65" rx="10" fill="#5b8ed6"/>
+        <!-- NASA text area -->
+        <rect x="36" y="88" width="38" height="14" rx="3" fill="#4a7bc4"/>
+        <text x="55" y="99" text-anchor="middle" font-family="Syne,sans-serif" font-size="8" font-weight="800" fill="white">NASA</text>
+        <!-- Neck -->
+        <rect x="47" y="64" width="16" height="14" rx="4" fill="#c8874e"/>
+        <!-- Head -->
+        <ellipse cx="55" cy="52" rx="22" ry="24" fill="#c8874e"/>
+        <!-- Hair -->
+        <ellipse cx="55" cy="34" rx="22" ry="12" fill="#1a1008"/>
+        <ellipse cx="38" cy="52" rx="6" ry="16" fill="#1a1008"/>
+        <ellipse cx="72" cy="52" rx="6" ry="16" fill="#1a1008"/>
+        <!-- Curly hair details -->
+        <path d="M33 44 Q36 38 40 44" stroke="#1a1008" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M70 44 Q74 38 77 44" stroke="#1a1008" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Eyes -->
+        <ellipse cx="47" cy="52" rx="3.5" ry="4" fill="#1a1008"/>
+        <ellipse cx="63" cy="52" rx="3.5" ry="4" fill="#1a1008"/>
+        <ellipse cx="48" cy="51" rx="1.2" ry="1.5" fill="white"/>
+        <ellipse cx="64" cy="51" rx="1.2" ry="1.5" fill="white"/>
+        <!-- Nose -->
+        <path d="M53 57 Q55 61 57 57" stroke="#a06b38" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Smile -->
+        <path d="M48 65 Q55 70 62 65" stroke="#a06b38" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Arms -->
+        <rect x="8" y="75" width="22" height="14" rx="7" fill="#5b8ed6" transform="rotate(-10 8 75)"/>
+        <rect x="80" y="72" width="22" height="14" rx="7" fill="#5b8ed6" transform="rotate(10 80 72)"/>
+        <!-- Hands -->
+        <ellipse cx="17" cy="93" rx="8" ry="7" fill="#c8874e"/>
+        <ellipse cx="93" cy="91" rx="8" ry="7" fill="#c8874e"/>
+        <!-- Legs -->
+        <rect x="35" y="132" width="16" height="22" rx="5" fill="#2a2a3a"/>
+        <rect x="59" y="132" width="16" height="22" rx="5" fill="#2a2a3a"/>
+        <!-- Shoes -->
+        <ellipse cx="43" cy="153" rx="12" ry="5" fill="#e8e8e8"/>
+        <ellipse cx="67" cy="153" rx="12" ry="5" fill="#ff6b35"/>
+      </svg>
+    </div>
+
+    <div class="dialogue-bar">
+      <div class="dialogue-name">Yari</div>
+      <div class="dialogue-text" id="dialogueText"><span class="cursor"></span></div>
+      <div class="tap-hint">tap to continue →</div>
+    </div>
+  </div>
+</div>
+
+<!-- Topic Chips -->
+<div class="section">
+  <p class="section-label">Yari's world includes</p>
+  <div class="chips" id="chips">
+    <div class="chip active" onclick="selectChip(this, 'basketball')">🏀 Basketball</div>
+    <div class="chip" onclick="selectChip(this, 'music')">🎵 Music</div>
+    <div class="chip" onclick="selectChip(this, 'cooking')">🍳 Cooking</div>
+    <div class="chip" onclick="selectChip(this, 'sneakers')">👟 Sneakers</div>
+    <div class="chip" onclick="selectChip(this, 'gaming')">🎮 Gaming</div>
+    <div class="chip" onclick="selectChip(this, 'hair')">✨ Hair care</div>
+  </div>
+</div>
+
+<!-- Concept Cards -->
+<div class="section">
+  <p class="section-label">Science unlocked by your interests</p>
+</div>
+<div class="concept-scroll" id="conceptScroll">
+  <!-- populated by JS -->
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-text">
+    Multicultural Oriented Science<br>
+    Adaptive Intelligence for Classrooms
+  </div>
+  <div class="nsf-badge">
+    <strong>NSF</strong>
+    Supported
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-pill"></div>
+    <span class="modal-tag" id="modalTag"></span>
+    <h2 id="modalTitle"></h2>
+    <p class="modal-body" id="modalBody"></p>
+    <button class="modal-cta" onclick="closeModal()">Explore in AR →</button>
+  </div>
+</div>
+
+<script>
+// ─── DIALOGUE ENGINE ───────────────────────────────────────────────────────
+const dialoguesByTopic = {
+  basketball: [
+    "I'm Dominican and Puerto Rican, 10th grade, and I'm all about this court.",
+    "Why does the ball arc that way? That's projectile motion — gravity pulling it into a parabola every single time.",
+    "The squeak of my sneakers? Friction. The higher the coefficient, the better my cut.",
+    "Want to see the physics behind that perfect arc? Tap the Forces card →"
+  ],
+  music: [
+    "I'm Dominican and Puerto Rican, 10th grade — dembow is in my DNA.",
+    "Every beat you feel is a sound wave moving air molecules. 140 BPM is just a frequency.",
+    "The bass hitting different in a concrete gym vs outside? That's resonance and acoustics.",
+    "Tap the Wave card to see how sound travels through different materials →"
+  ],
+  cooking: [
+    "I'm Dominican and Puerto Rican, 10th grade — pernil season never ends.",
+    "When you sauté sofrito, you're triggering the Maillard reaction — same chemistry as a lab.",
+    "That bubble in the pot? Water boiling at 100°C, kinetic energy breaking hydrogen bonds.",
+    "Check the Matter card — your kitchen is basically a chemistry lab →"
+  ],
+  sneakers: [
+    "I'm Dominican and Puerto Rican, 10th grade — and yes, I track every drop.",
+    "The foam in Air Maxes compresses and rebounds — that's elastic potential energy at work.",
+    "Different sole materials grip differently. Rubber polymers and friction coefficients are real.",
+    "Tap the Materials card to explore the polymer science in your kicks →"
+  ],
+  gaming: [
+    "I'm Dominican and Puerto Rican, 10th grade — top 1% in two games.",
+    "Every game runs on physics engines simulating gravity, friction, and momentum.",
+    "The lag you feel? Speed of light through fiber optic cables — electromagnetic waves.",
+    "Open the Forces card to see how Newton's laws run your game engine →"
+  ],
+  hair: [
+    "I'm Dominican and Puerto Rican, 10th grade — and my wash day takes four hours.",
+    "Curl pattern comes from the shape of your hair follicle — oval follicles, tighter coils.",
+    "The chemistry in relaxers breaks disulfide bonds in keratin — actual chemical reactions.",
+    "Check the Molecules card — your hair routine is chemistry you already know →"
+  ]
+};
+
+const concepts = {
+  basketball: [
+    { tag: "Physics", emoji: "🌈", bg: "#1a2a4a", title: "Projectile Motion", desc: "Every shot follows a parabola. Gravity's constant pull shapes the arc whether you're Yari or Steph Curry." },
+    { tag: "Forces", emoji: "⚡", bg: "#2a1a3a", title: "Newton's 3rd Law", desc: "When your foot pushes the court, the court pushes back. That reaction is your acceleration off the dribble." },
+    { tag: "Energy", emoji: "🔋", bg: "#1a3a2a", title: "Elastic Potential", desc: "The ball compresses on impact and rebounds — storing and releasing kinetic energy in milliseconds." }
+  ],
+  music: [
+    { tag: "Waves", emoji: "🎵", bg: "#2a1a1a", title: "Sound Waves", desc: "Music is just longitudinal pressure waves moving air. Frequency determines pitch, amplitude is volume." },
+    { tag: "Physics", emoji: "🔊", bg: "#1a1a3a", title: "Resonance", desc: "Rooms shape sound. Hard concrete reflects waves; soft materials absorb them. That's why your bathroom sounds amazing." },
+    { tag: "Math", emoji: "📐", bg: "#1a2a1a", title: "Rhythm & Ratios", desc: "Dembow's 2-3 clave pattern maps directly to mathematical ratios. Polyrhythm is applied fractions." }
+  ],
+  cooking: [
+    { tag: "Chemistry", emoji: "🔥", bg: "#3a1a0a", title: "Maillard Reaction", desc: "That golden-brown crust on pernil? Amino acids reacting with sugars above 140°C — flavor is chemistry." },
+    { tag: "Matter", emoji: "💧", bg: "#0a1a3a", title: "Phase Changes", desc: "Boiling water shifts from liquid to gas at exactly 100°C at sea level — energy breaking hydrogen bonds." },
+    { tag: "Biology", emoji: "🧫", bg: "#1a2a1a", title: "Fermentation", desc: "Yeast converts sugar to CO₂ and ethanol. Your abuela's bread rising is a live microorganism at work." }
+  ],
+  sneakers: [
+    { tag: "Materials", emoji: "👟", bg: "#1a1a2a", title: "Polymer Science", desc: "EVA foam, rubber, and mesh are all engineered polymers. Their molecular structure determines how they compress and rebound." },
+    { tag: "Forces", emoji: "⚙️", bg: "#2a1a1a", title: "Friction & Grip", desc: "Outsole patterns maximize contact area. More rubber touching court = more friction force = sharper cuts." },
+    { tag: "Physics", emoji: "🌀", bg: "#1a2a2a", title: "Energy Return", desc: "Carbon fiber plates in performance shoes store energy during compression and release it at toe-off. It's a spring." }
+  ],
+  gaming: [
+    { tag: "Physics", emoji: "🎮", bg: "#1a1a2a", title: "Game Engines", desc: "Every falling object, colliding car, and bouncing bullet obeys Newton's laws — simulated in real-time at 60fps." },
+    { tag: "Waves", emoji: "⚡", bg: "#2a1a2a", title: "Latency & Light", desc: "Your ping is the time for light to travel fiber optic cables to a server and back. Speed of light isn't instant." },
+    { tag: "Logic", emoji: "🧠", bg: "#0a2a1a", title: "Boolean Logic", desc: "Every button press is 0s and 1s. All game logic — if-then conditionals, loops — runs on basic boolean algebra." }
+  ],
+  hair: [
+    { tag: "Biology", emoji: "🔬", bg: "#1a2a1a", title: "Follicle Geometry", desc: "Oval-shaped follicles produce curly hair; round follicles produce straight hair. Shape is determined by genetics." },
+    { tag: "Chemistry", emoji: "⚗️", bg: "#2a1a2a", title: "Disulfide Bonds", desc: "Keratin proteins in hair link via disulfide bonds. Relaxers chemically break these bonds to alter curl pattern." },
+    { tag: "Physics", emoji: "💡", bg: "#2a2a1a", title: "Light & Shine", desc: "Hair reflects light based on surface angle. Moisturized hair lies flatter, reflecting more light — that's physics, not magic." }
+  ]
+};
+
+let currentTopic = 'basketball';
+let dialogueIndex = 0;
+let isTyping = false;
+let typeTimeout = null;
+
+function typeText(text, el, callback) {
+  el.innerHTML = '';
+  let i = 0;
+  isTyping = true;
+
+  function tick() {
+    if (i <= text.length) {
+      const cursor = '<span class="cursor"></span>';
+      el.innerHTML = text.slice(0, i) + cursor;
+      i++;
+      typeTimeout = setTimeout(tick, 22);
+    } else {
+      isTyping = false;
+      if (callback) callback();
+    }
+  }
+  tick();
+}
+
+function advanceDialogue() {
+  const lines = dialoguesByTopic[currentTopic];
+  const el = document.getElementById('dialogueText');
+
+  if (isTyping) {
+    clearTimeout(typeTimeout);
+    isTyping = false;
+    el.innerHTML = lines[dialogueIndex - 1 < 0 ? 0 : dialogueIndex - 1] + '<span class="cursor"></span>';
+    return;
+  }
+
+  if (dialogueIndex < lines.length) {
+    typeText(lines[dialogueIndex], el);
+    dialogueIndex++;
+  } else {
+    dialogueIndex = 0;
+    typeText(lines[0], el);
+    dialogueIndex = 1;
+  }
+}
+
+function selectChip(el, topic) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentTopic = topic;
+  dialogueIndex = 0;
+  advanceDialogue();
+  renderConcepts(topic);
+}
+
+function renderConcepts(topic) {
+  const scroll = document.getElementById('conceptScroll');
+  scroll.innerHTML = '';
+  const cards = concepts[topic];
+  cards.forEach((c, i) => {
+    const div = document.createElement('div');
+    div.className = 'concept-card fade-in';
+    div.style.animationDelay = `${i * 0.08}s`;
+    div.innerHTML = `
+      <div class="concept-img" style="background:${c.bg}">${c.emoji}</div>
+      <div class="concept-body">
+        <div class="concept-tag">${c.tag}</div>
+        <div class="concept-title">${c.title}</div>
+        <div class="concept-desc">${c.desc}</div>
+      </div>
+    `;
+    div.onclick = () => openModal(c);
+    scroll.appendChild(div);
+  });
+}
+
+function openModal(c) {
+  document.getElementById('modalTag').textContent = c.tag;
+  document.getElementById('modalTitle').textContent = c.title;
+  document.getElementById('modalBody').textContent = c.desc + " Tap below to explore this concept in augmented reality, layered over your own environment.";
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+
+// Init
+window.onload = () => {
+  renderConcepts('basketball');
+  setTimeout(() => advanceDialogue(), 400);
+};
+</script>
+</body>
+</html>
